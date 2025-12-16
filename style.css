@@ -1,0 +1,303 @@
+
+
+
+
+body{
+    background-image: url("Untitled design (1).jpg");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+html body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image: url("Untitled design (1).jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
+}
+
+body::before{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100dvh;
+}
+.container{
+    border: none;
+    width: 300px;
+    height: 496px;
+    z-index: 1;
+    border-radius: 10px;
+    background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.005),
+    rgba(255, 255, 255, 0.25)
+);
+
+    backdrop-filter: blur(15px);
+    padding: 20px;
+}
+.searchpart{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+}
+.searchpart input{
+    margin: 10px;
+    padding: 10px 16px;
+    width: 100%;
+    border-radius: 30px;
+    outline: none;
+    border: none;
+    background: rgb(0,0,0,0.25);
+    color: beige;
+    display: flex;
+    transition: 0.25s border;
+}
+.searchpart input::placeholder{
+    color: rgb(255, 255, 255, 0.75);
+}
+.searchpart button{
+    position: absolute;
+    right: 20px;
+    top: 55%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgb(255, 255, 255, 0.95);
+}
+.searchpart input:focus{
+    border:2px solid rgb(255, 255, 255, 0.75);
+}
+.locationpart{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+.locationpart .locationsearch{
+    display: flex;
+    flex-direction: row;
+    margin-left: 10px;
+    align-items: center;
+    color: rgb(255, 255, 255, 0.95);
+}
+.locationpart .locationsearch img{
+    background: none;
+    color: white;
+}
+.locationpart .locationsearch h3{
+    margin-left: 10px;
+}
+.locationpart .datepart{
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    color: rgb(255, 255, 255, 0.95);  
+}
+.weatherpath{
+    padding: 0px;
+    display: flex;
+    flex-direction:row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -25px;
+    color: rgb(255, 255, 255, 0.75);
+    margin-left: 10px;
+}
+.weatherpath .temperaturepart{
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    margin-right: 20px;
+}
+.weatherpath .temperaturepart h1{
+    margin-top: 40px;
+    margin-left: 40px;
+}
+.weatherpath .temperaturepart h2{
+    margin-top: -20px;
+    margin-left: 40px;
+    font-size: medium;
+}
+.detailspart{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    color: rgb(255, 255, 255, 0.95);
+    margin-left: 10px;
+}
+.detailspart .humiditypart{
+    display: flex;
+    flex-direction: row;
+}
+.detailspart .humiditypart .subhumiditypart{
+    margin-top: -10px;
+}
+.detailspart .humiditypart .subhumiditypart h4{
+    margin-top: -10px;
+    margin-left: 10px;
+}
+.detailspart .humiditypart .subhumiditypart p{
+    margin-left: 10px;
+}
+.windpart{
+    display: flex;
+    flex-direction: row;
+    margin-right: 20px;
+    
+}
+.windpart .subwindpart{
+    margin-top: -10px;
+}
+.windpart .subwindpart h4{
+    margin-top: -10px;
+    margin-left: 10px;
+}
+.windpart .subwindpart p{
+    margin-left: 10px;
+}
+.newtemperaturepart{
+    display: flex;
+    margin-top: 20px;
+    gap: 0.35em;
+    overflow-x: scroll;   
+}
+.newtemperaturepart::-webkit-scrollbar{
+    height: 8px;
+}
+.newtemperaturepart::-webkit-scrollbar-track{
+    background-color: rgb(255, 255, 255, 0.05);
+    border-radius: 99px;
+       
+}
+.new{
+    display: flex;
+    flex-direction: column;
+    min-width: 75px;
+    background-color: rgb(255, 255, 255, 0.1);
+    padding: 9.7px;
+    align-items: center;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    color: rgb(255, 255, 255, 0.95);
+}
+.newtemperaturepart img{
+    width: 40px;
+    height: 50px;
+}
+.middlepath{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+}
+.detailpath{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgb(255, 255, 255, 0.95);
+}
+.middlepath img{
+    height: 250px;
+    width: fit-content;
+}
+.detailpath p{
+    margin-top: -10px;
+}
+@media (max-width: 480px) {
+
+  .container {
+    width: 90%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .weatherpath {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .temperaturepart h1 {
+    font-size: 2.5rem;
+  }
+
+  .temperaturepart h2 {
+    font-size: 1.1rem;
+  }
+
+  .detailspart {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .newtemperaturepart {
+    gap: 0.5em;
+  }
+
+  .middlepath img {
+    height: 100%;
+  }
+}
+@media (min-width: 481px) and (max-width: 900px) {
+
+  .container {
+    width: 80%;
+    height: 80%;
+    padding-left: 10px;
+    padding-right: 10px;
+    
+  }
+  .weatherpath {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .middlepath img {
+    height: 220px;
+  }
+
+  .temperaturepart h1 {
+    font-size: 3rem;
+  }
+  .newtemperaturepart .new{
+    display: flex;
+    flex-grow: 1;
+  }
+}
+@media (min-width: 901px) {
+
+  .container {
+    width: 300px;
+    height: 496px;
+  }
+}
+.locationpart,
+.weatherpath,
+.detailspart,
+.newtemperaturepart {
+  display: none;
+}
+
+
+
+
